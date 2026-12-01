@@ -1,8 +1,7 @@
 name: Lotolipi pre-release build check
 on:
-  push:
-    branches:
-      - audit/privacy-accessibility-2026-11
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
