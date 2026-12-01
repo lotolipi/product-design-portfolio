@@ -9,6 +9,8 @@ on:
       - 'scripts/accessibility-audit.mjs'
       - 'scripts/analytics-qa.mjs'
       - '.github/workflows/accessibility-audit.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,7 +41,7 @@ jobs:
           done
           cat /tmp/lotolipi-next.log
           exit 1
-      - name: Audit five routes, both themes, mobile and desktop
+      - name: Audit seven routes at mobile and desktop widths
         run: node scripts/accessibility-audit.mjs
       - name: Audit GA4 consent, persistence and preview isolation
         run: node scripts/analytics-qa.mjs

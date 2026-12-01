@@ -277,7 +277,7 @@ nav [aria-current=page]{text-decoration:underline;text-underline-offset:.3em}@me
 .work .walkthrough-copy{width:100%}
 .work .walkthrough h3,.work .walkthrough-copy p{margin-inline:auto}
 .work .walkthrough h3{max-width:19ch;text-wrap:balance}
-.work .walkthrough-copy p{max-width:49ch}
+.work .walkthrough-copy p{max-width:49ch;color:#525155}
 .handoff-game p,.case-notes p,.walkthrough-copy p{font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.6}
 .case-notes .notes figure{display:grid;gap:1rem}
 .case-notes .notes figure p{margin:0}
