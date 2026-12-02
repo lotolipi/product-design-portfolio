@@ -5,6 +5,10 @@ import { useEffect, useState } from "react";
 
 const MEASUREMENT_ID = "G-15PTW9YS2F";
 const CONSENT_KEY = "lotolipi-analytics-consent";
+const RESOURCE_CLICK_EVENTS: Readonly<Record<string, string>> = {
+  "/resources/volume-01-preview.pdf": "toolkit_preview_click",
+  "https://topmate.io/lotologique/2437668": "toolkit_topmate_click",
+};
 
 export default function GoogleAnalytics() {
   const [isProduction, setIsProduction] = useState(false);
@@ -18,6 +22,32 @@ export default function GoogleAnalytics() {
     const saved = window.localStorage.getItem(CONSENT_KEY);
     if (saved === "accepted" || saved === "declined") setConsent(saved);
   }, []);
+
+  useEffect(() => {
+    if (!isProduction || consent !== "accepted") return;
+
+    function trackResourceClick(event: MouseEvent) {
+      if (event.defaultPrevented || (event.type === "auxclick" && event.button !== 1)) return;
+      if (!(event.target instanceof Element)) return;
+
+      const link = event.target.closest<HTMLAnchorElement>("#resources a[href]");
+      const href = link?.getAttribute("href");
+      const name = href && RESOURCE_CLICK_EVENTS[href];
+      if (!name) return;
+
+      const analytics = window as Window & {
+        gtag?: (command: "event", name: string) => void;
+      };
+      analytics.gtag?.("event", name);
+    }
+
+    document.addEventListener("click", trackResourceClick);
+    document.addEventListener("auxclick", trackResourceClick);
+    return () => {
+      document.removeEventListener("click", trackResourceClick);
+      document.removeEventListener("auxclick", trackResourceClick);
+    };
+  }, [consent, isProduction]);
 
   function choose(value: "accepted" | "declined") {
     window.localStorage.setItem(CONSENT_KEY, value);
