@@ -316,3 +316,21 @@ button,input,select,textarea{font-family:inherit}
 .footer .footer-end{padding-block:1.5rem .75rem;gap:1rem 1.5rem;}
 .footer-end .back-top{padding:.65rem 1rem;}
 @media(max-width:47rem){.footer > .wrap{padding-inline:max(1.5rem,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));}.footer .footer-end{align-items:flex-start;row-gap:1rem;}.footer-end .back-top{margin-left:0;}}
+
+.toolkit-resource {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--edge);
+  border-radius: 1rem;
+}
+.toolkit-resource img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+.toolkit-resource-copy { display: grid; gap: 1rem; }
+.toolkit-resource h3 { font-size: clamp(1.65rem, 3vw, 2.65rem); line-height: 1.12; }
+.toolkit-resource-links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+.toolkit-resource-links a { display: inline-flex; align-items: center; min-height: 44px; gap: .25rem; }
+@media (max-width: 47rem) {
+  .toolkit-resource { grid-template-columns: minmax(0, 1fr); }
+}
