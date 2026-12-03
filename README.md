@@ -6,6 +6,8 @@ Lotolipi is my portfolio exploring enterprise UX, connected workflows, design sy
 
 **Live portfolio:** https://www.lotolipi.space
 
+**Professional links:** [Open Product Studio](https://github.com/lotolipi) · [LinkedIn](https://www.linkedin.com/in/shilpiimishra/) · [Résumé](https://www.lotolipi.space/resume)
+
 ## Explore
 
 - [Home](https://www.lotolipi.space/) — Introduction, selected work, and design approach

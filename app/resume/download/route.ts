@@ -9,7 +9,7 @@ export function GET() {
  const pages:string[]=[];
  function line(s:string,size=10,bold=false){if(y<48){pages.push(stream);stream="";y=800;}stream+="BT /"+(bold?"F2":"F1")+" "+size+" Tf 44 "+y+" Td ("+esc(s)+") Tj ET\n";y-=size+2;}
  function para(s:string,size=9,bold=false){let l="";for(const w of ascii(s).split(/\s+/)){if((l+" "+w).length>Math.floor(850/size)){line(l,size,bold);l=w;}else l+=(l?" ":"")+w;}if(l)line(l,size,bold);y-=2;}
- line("Shilpi Mishra",22,true);para("Senior Product & Visual Designer | Enterprise UX | Data Intelligence | AI-assisted Products",10,true);para("Bengaluru, India | smshilpi1@gmail.com");para("www.lotolipi.space | linkedin.com/in/shilpiimishra");
+ line("Shilpi Mishra",22,true);para("Senior Product & Visual Designer | Enterprise UX | Data Intelligence | AI-assisted Products",10,true);para("Bengaluru, India | smshilpi1@gmail.com");para("www.lotolipi.space | linkedin.com/in/shilpiimishra | github.com/lotolipi");
  for(const [tag,s] of rows){if(tag==="h1"||s.startsWith("Senior Product & Visual Designer")||!s)continue;if(tag==="h2")y-=4;para(s,tag==="h2"?11:9,tag!=="p");}
  y-=4;para("Selected Achievements",11,true);
  for(const item of ["Rising Star award nomination at Kantar; ADPList design mentorship.","Developed two editions of enterprise analytics design guidelines and reusable data visualisation frameworks.","Built functional WorkAtlas and UNVU prototypes; designed ownership boundaries and validated workflows.","Developed a 125-question lending research framework and iterated using practitioner feedback.","Established AI-assisted prototyping, version control, deployment and regression testing workflows."])para("- "+item);
